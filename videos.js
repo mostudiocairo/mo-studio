@@ -47,7 +47,7 @@ window.MO_VIDEOS = {
   library: {
 
     "Talking head": [
-      { id: "", file: "sample.mp4", poster: "sample-poster.jpg" }, /* demo clip, replace it */
+      { id: "", poster: "" },
       { id: "", poster: "" },
       { id: "", poster: "" },
       { id: "", poster: "" },
