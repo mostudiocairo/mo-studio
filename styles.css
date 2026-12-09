@@ -1100,6 +1100,7 @@ body { background: var(--mo-ground); color: var(--mo-ink-2); font-family: var(--
 .mo-vcard:focus-visible { outline: 2px solid var(--mo-brass); outline-offset: 2px; }
 .mo-vcard::after { content: ""; position: absolute; inset: 0px; z-index: 1; background: linear-gradient(rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0) 28%, rgba(0, 0, 0, 0.42) 100%); pointer-events: none; }
 .mo-video { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block; background: rgb(13, 13, 12); }
+.mo-poster { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; display: block; background: rgb(13, 13, 12); }
 .mo-vcard .mo-play { z-index: 3; width: 34px; height: 34px; background: rgba(11, 11, 11, 0.6); border-color: var(--mo-brass); }
 .mo-vcard .mo-play::after { left: 13px; top: 10px; }
 .mo-vcard:hover .mo-play { background: rgba(217, 180, 120, 0.22); }
@@ -1107,6 +1108,7 @@ body { background: var(--mo-ground); color: var(--mo-ink-2); font-family: var(--
 .mo-modal::backdrop { background: rgba(6, 6, 6, 0.94); }
 .mo-modal-in { display: grid; justify-items: center; gap: 14px; }
 .mo-modal video { display: block; width: min(84vw, 320px); aspect-ratio: 9 / 16; background: rgb(0, 0, 0); border: 1px solid var(--mo-brass-line); }
+.mo-modal iframe { display: block; width: min(84vw, 320px); aspect-ratio: 9 / 16; background: rgb(0, 0, 0); border: 1px solid var(--mo-brass-line); }
 .mo-modal-x { appearance: none; font-family: var(--mo-text); font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mo-brass); background: transparent; border: 1px solid var(--mo-brass-line); border-radius: 999px; padding: 12px 22px; min-height: 42px; cursor: pointer; }
 .mo-modal-x:hover { background: rgba(217, 180, 120, 0.14); }
 .mo-rail { margin: 0px; min-width: 0px; }

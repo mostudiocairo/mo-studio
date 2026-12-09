@@ -29,22 +29,39 @@
       '<span class="mo-play" aria-hidden="true"></span></div>';
   }
 
+  /* Drive's own thumbnail for a file, used as the card's poster frame. */
+  function driveThumb(id) {
+    return 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1200';
+  }
+
   function cardHtml(item, opts) {
     item = item || {};
     var hero = !!opts.hero;
     var tag = opts.tag || '';
     var n = opts.n || 0;
+    var id = item.id || '';
     var src = media(item.file);
     var poster = media(item.poster);
-    if (!src) return slotHtml(tag, hero ? 'Hero reel' : 'Video ' + pad(n), hero);
+    if (!id && !src) return slotHtml(tag, hero ? 'Hero reel' : 'Video ' + pad(n), hero);
     var label = hero ? 'the hero reel' : 'video ' + n + ' in ' + tag;
-    return '<button type="button" class="' + (hero ? 'mo-vcard mo-vcard-hero' : 'mo-vcard') +
-      '" aria-label="Open ' + esc(label) + '">' +
+    var open = '<button type="button" class="' + (hero ? 'mo-vcard mo-vcard-hero' : 'mo-vcard') +
+      '" aria-label="Play ' + esc(label) + '"' +
+      (id ? ' data-drive="' + esc(id) + '"' : '') + '>';
+    var tail = (tag ? '<span class="mo-tag">' + esc(tag) + '</span>' : '') +
+      '<span class="mo-play" aria-hidden="true"></span></button>';
+
+    /* A Drive video: a still poster frame, and Drive's player on tap. */
+    if (id) {
+      return open +
+        '<img class="mo-poster" src="' + esc(poster || driveThumb(id)) + '" alt=""' +
+        ' loading="lazy" decoding="async">' + tail;
+    }
+
+    /* A file that ships with the page: silent preview while on screen. */
+    return open +
       '<video class="mo-video" src="' + esc(src) + '"' +
       (poster ? ' poster="' + esc(poster) + '"' : '') +
-      ' muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>' +
-      (tag ? '<span class="mo-tag">' + esc(tag) + '</span>' : '') +
-      '<span class="mo-play" aria-hidden="true"></span></button>';
+      ' muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"></video>' + tail;
   }
 
   var ARROW = {
@@ -54,12 +71,10 @@
 
   /* --- the player ------------------------------------------------------- */
 
-  function openPlayer(src, poster) {
+  function showDialog(inner) {
     var dialog = document.createElement('dialog');
     dialog.className = 'mo-modal';
-    dialog.innerHTML = '<div class="mo-modal-in">' +
-      '<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') +
-      ' controls playsinline preload="metadata"></video>' +
+    dialog.innerHTML = '<div class="mo-modal-in">' + inner +
       '<button type="button" class="mo-modal-x">Close</button></div>';
     document.body.appendChild(dialog);
     function close() { if (dialog.open) dialog.close(); else dialog.remove(); }
@@ -67,11 +82,26 @@
     dialog.addEventListener('close', function () { dialog.remove(); });
     dialog.querySelector('.mo-modal-x').addEventListener('click', close);
     if (!dialog.open) dialog.showModal();
+    return dialog;
+  }
+
+  function openPlayer(src, poster) {
+    showDialog('<video src="' + esc(src) + '"' + (poster ? ' poster="' + esc(poster) + '"' : '') +
+      ' controls playsinline preload="metadata"></video>');
+  }
+
+  /* Drive's own player, in the same 9:16 overlay. */
+  function openDrive(id) {
+    showDialog('<iframe src="https://drive.google.com/file/d/' + encodeURIComponent(id) +
+      '/preview" allow="autoplay; encrypted-media; fullscreen" allowfullscreen' +
+      ' title="Video player"></iframe>');
   }
 
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('.mo-vcard');
     if (!button) return;
+    var drive = button.getAttribute('data-drive');
+    if (drive) { openDrive(drive); return; }
     var video = button.querySelector('video');
     if (!video) return;
     openPlayer(video.getAttribute('src'), video.getAttribute('poster'));

@@ -1,35 +1,45 @@
 /* ---------------------------------------------------------------------------
    THE ONLY FILE YOU EDIT TO ADD FOOTAGE.
 
-   1. Put your video files and their poster images in the media/ folder.
-   2. Write each file's name in the list below.
-   3. Save. That is the whole job: no other file needs touching.
+   Every video on the page is a Google Drive file. Put the file's ID in "id"
+   below and the page does the rest: it shows the video's own Drive thumbnail
+   as the poster, and plays the video inside Drive's player when a visitor
+   taps it. No download, no YouTube, no Instagram.
 
-   A slot with an empty name ("") stays as the empty 9:16 placeholder it is
-   now. Fill the name and the slot becomes a real video card that plays a
-   silent preview and opens full screen when tapped.
+   THE FILE HAS TO BE SHARED, or it will not play:
+   in Drive, right-click the video > Share > General access >
+   "Anyone with the link" > Viewer. Do that once per video, or once for the
+   folder if every video is in it.
 
-   Every video is vertical 9:16. The poster is the still frame shown before
-   the video plays; it can be a frame pulled from the video itself.
+   The ID is the part of the share link between /d/ and /view:
+   https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWxYz/view?usp=sharing
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^ that is the id
+
+   A slot with no id and no file stays the empty 9:16 placeholder it is now.
+
+   "file" is only for the demo clip that ships with this page; real footage
+   uses "id". "poster" is optional: a still of your own, as a file name inside
+   media/ (for example "levo-hero.jpg"), for when you want a frame other than
+   the one Drive picks.
 --------------------------------------------------------------------------- */
 
 window.MO_VIDEOS = {
 
-  /* Where the files live, relative to this page. Leave it as it is. */
+  /* Where poster images live, relative to this page. Leave it as it is. */
   mediaFolder: "media/",
 
   /* The order of the category tabs, and of the library. */
   categories: ["Talking head", "Athletes", "Classes", "Tournaments & events"],
 
   /* The one big video at the top of the page. */
-  hero: { file: "", poster: "" },
+  hero: { id: "", poster: "" },
 
   /* The four videos under "The best of it", one per category. */
   top: [
-    { tag: "Talking head",        file: "", poster: "" },
-    { tag: "Athletes",            file: "", poster: "" },
-    { tag: "Classes",             file: "", poster: "" },
-    { tag: "Tournaments & events", file: "", poster: "" }
+    { tag: "Talking head",         id: "", poster: "" },
+    { tag: "Athletes",             id: "", poster: "" },
+    { tag: "Classes",              id: "", poster: "" },
+    { tag: "Tournaments & events", id: "", poster: "" }
   ],
 
   /* The library, by category. Add or remove entries freely: the page counts
@@ -37,44 +47,44 @@ window.MO_VIDEOS = {
   library: {
 
     "Talking head": [
-      { file: "sample.mp4", poster: "sample-poster.jpg" }, /* demo clip, replace it */
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" }
+      { id: "", file: "sample.mp4", poster: "sample-poster.jpg" }, /* demo clip, replace it */
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" }
     ],
 
     "Athletes": [
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" }
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" }
     ],
 
     "Classes": [
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" }
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" }
     ],
 
     "Tournaments & events": [
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" },
-      { file: "", poster: "" }
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" },
+      { id: "", poster: "" }
     ]
 
   }
